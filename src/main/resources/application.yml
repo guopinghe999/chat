@@ -1,0 +1,19 @@
+spring:
+  profiles:
+    #运行的环境
+    active: test
+  application:
+    name: gpchat
+  datasource:
+    url: jdbc:mysql://${chat.mysql.ip}:${chat.mysql.port}/${chat.mysql.db}?useUnicode=true&characterEncoding=UTF-8&serverTimezone=Asia/Shanghai
+    username: ${chat.mysql.username}
+    password: ${chat.mysql.password}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    hikari:
+      minimum-idle: 3
+      maximum-pool-size: 10
+      max-lifetime: 30000
+      connection-test-query: SELECT 1
+
+server:
+  port: 9001
